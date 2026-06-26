@@ -1,14 +1,22 @@
 "use client";
 import Link from "next/link";
-
+import React, {useEffect} from "react";
 import useTodoStore from "../todoStore/useTodoStore";
 import { useRouter } from "next/navigation";
 
 export default function TodoList() {
+
+
+  
   const router = useRouter();
   const todos = useTodoStore((state) => state.todos);
   const deleteTodo = useTodoStore((state) => state.deleteTodo);
   const editButton = useTodoStore((state) => state.editButton);
+  const loadTodos = useTodoStore((state) => state.loadTodos);
+
+    useEffect(() => {
+    loadTodos();
+  }, [loadTodos]);
 
   const editClick = (todo) => {
     router.push("/todoform");
@@ -140,24 +148,5 @@ export default function TodoList() {
     </div>
   );
 }
-{
-  /* Custom Checkbox UI */
-}
-{
-  /* <div className="shrink-0 mt-0.5">
-              <button 
-                type="button" 
-                className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${
-                  todo.completed 
-                    ? 'bg-blue-600 border-blue-600' 
-                    : 'border-gray-300 hover:border-blue-500 bg-white'
-                }`}
-              >
-                {todo.completed && (
-                  <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" strokeWidth="3" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                  </svg>
-                )}
-              </button>
-            </div> */
-}
+
+
